@@ -1,0 +1,393 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+/* ========================================================================= */
+/* CHOREOGRAPHED KEYNOTE SLIDE & REVEAL ANIMATIONS (GPU-COMPOSITED)          */
+/* ========================================================================= */
+
+@keyframes magicGlideNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 6px, 0) scale(0.976);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes magicGlidePrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 6px, 0) scale(0.976);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes irisLayerReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+    clip-path: inset(0 0 10% 0 round 16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+}
+
+@keyframes staggerRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes softFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cardShimmerSweep {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hotspotHalo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes reticleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nodePulseRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkPop {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wrongNudge {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes railShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.slide-glide-next {
+  animation: magicGlideNext 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-glide-prev {
+  animation: magicGlidePrev 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.layer-iris-enter {
+  animation: irisLayerReveal 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-stage-enter {
+  animation: softFadeUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-item {
+  animation: staggerRise 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 58ms);
+}
+
+.shimmer-once::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: cardShimmerSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .shimmer-once::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(45, 212, 191, 0.14) 50%,
+    transparent 100%
+  );
+}
+
+.hotspot-halo {
+  animation: hotspotHalo 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.reticle-spin {
+  animation: reticleSpin 10s linear infinite;
+}
+
+.node-ripple {
+  animation: nodePulseRipple 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.spark-burst {
+  animation: sparkPop 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.check-draw {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  animation: checkDraw 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrong-nudge {
+  animation: wrongNudge 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.ambient-aura {
+  animation: ambientFloat 9s ease-in-out infinite;
+}
+
+.rail-sheen {
+  animation: railShimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Butter-smooth elastic curtain expand/collapse using CSS Grid rows */
+.curtain-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    grid-template-rows 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease,
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.curtain-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.curtain-inner {
+  overflow: hidden;
+}
+
+/* Smooth physiological impulse flow animations for SVG diagrams */
+@keyframes nerveDashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.nerve-flow {
+  stroke-dasharray: 8 10;
+  animation: nerveDashFlow 1.15s linear infinite;
+}
+
+.bolus-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nerve-flow,
+  .bolus-pulse,
+  .slide-glide-next,
+  .slide-glide-prev,
+  .layer-iris-enter,
+  .slide-stage-enter,
+  .stagger-item,
+  .shimmer-once::after,
+  .hotspot-halo,
+  .reticle-spin,
+  .node-ripple,
+  .spark-burst,
+  .check-draw,
+  .wrong-nudge,
+  .ambient-aura,
+  .rail-sheen {
+    animation: none !important;
+  }
+  .curtain-grid,
+  .prof-table-row {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Active Recall Blur Mode */
+.recall-keyword {
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, color 180ms ease;
+}
+
+.recall-blurred {
+  filter: blur(5.5px);
+  user-select: none;
+}
+
+.recall-blurred:hover {
+  filter: blur(3px);
+}
+
+/* Clean Print Styling for the 1st Prof Exam Survival Sheet */
+@media print {
+  header,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .recall-blurred {
+    filter: none !important;
+  }
+
+  .prof-table-row {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-sheet-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}

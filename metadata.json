@@ -1,0 +1,6 @@
+{
+  "name": "Renal Physiology Atlas",
+  "description": "Interactive MBBS medical physiology study deck covering Kidney Functions, Nephron Structure & Types, Renal Circulation Peculiarities, and the Juxtaglomerular Apparatus with 100% verbatim lecture slides, errata audit, live SVG simulations, quiz, viva, and Prof exam survival sheet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
